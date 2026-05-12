@@ -1,0 +1,40 @@
+seed: 42
+
+paths:
+  dataset_dir: dataset
+  frames_dir: frames
+  checkpoints_dir: checkpoints
+  final_model_path: action_model.h5
+  training_results_path: training_results.png
+  training_log_path: checkpoints/training.log
+
+data:
+  classes:
+    - basketball
+    - archery
+    - benchpress
+  img_size: 112
+  max_frames: 15
+  validation_split: 0.2
+  shuffle_seed: 42
+  augment_flip_probability: 0.5
+
+model:
+  base_model: MobileNet
+  trainable_backbone_layers: 10
+  lstm_units: 64
+  dense_units: 64
+  dropout: 0.5
+  learning_rate: 0.0001
+
+training:
+  epochs: 10
+  batch_size: 4
+  early_stopping_patience: 3
+  reduce_lr_patience: 2
+  reduce_lr_factor: 0.5
+  resume: true
+
+prediction:
+  confidence_threshold: 0.70
+  margin_threshold: 0.20
