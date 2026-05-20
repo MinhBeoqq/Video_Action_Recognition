@@ -15,7 +15,6 @@ except AttributeError:
     except Exception:
         pass
 
-
 def extract_frames(config: dict | None = None) -> None:
     config = config or load_project_config()
 
