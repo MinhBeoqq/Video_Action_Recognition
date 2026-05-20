@@ -8,12 +8,12 @@ import cv2
 from pipeline_utils import ensure_directory, find_case_insensitive_child, load_project_config, project_path
 
 try:
-    cv2.setLogLevel(3)
-except AttributeError:
-    try:
+    if hasattr(cv2, "setLogLevel"):
+        cv2.setLogLevel(getattr(cv2, "LOG_LEVEL_ERROR", 3))
+    elif hasattr(cv2, "utils") and hasattr(cv2.utils, "logging"):
         cv2.utils.logging.setLogLevel(cv2.utils.logging.LOG_LEVEL_ERROR)
-    except Exception:
-        pass
+except Exception:
+    pass
 
 
 def extract_frames(config: dict | None = None) -> None:
